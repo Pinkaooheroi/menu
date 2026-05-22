@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz História Afro-Americana</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #111, #333);
+      color: white;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .quiz-box {
+      max-width: 700px;
+      margin: auto;
+      background: #1f1f1f;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    #pergunta {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      background: #ff9800;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #e68900;
+      transform: scale(1.02);
+    }
+
+    #progresso {
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    #resultado {
+      text-align: center;
+      font-size: 24px;
+    }
+
+  .imagem-baixo {
+  width: 600px; 
+  height: 300px;
+  display: block;
+  margin: 1px auto;
+  border-radius: 15px;
+}
+ 
+.imagem-resultado {
+  width: 600px;
+  height: 300px;
+  display: block;
+  margin: 20px auto;
+  border-radius: 15px;
+}
+ 
+  </style>
+</head>
+
+<body>
+
+<div class="quiz-box">
+
+  <h1> Quiz História Afro-Americana</h1>
+
+  <div id="progresso"></div>
+
+  <div id="pergunta"></div>
+
+  <div id="respostas"></div>
+
+  <div id="resultado"></div>
+
+<img
+  src="matheusprofessor.png"
+  alt="Imagem afro-brasileira"
+  class="imagem-baixo"
+/>
+
+</div>
+
+<script>
+
+const quiz = [
+
+{
+  pergunta: "Qual lei aboliu a escravidão no Brasil'?",
+  respostas: [
+    "Lei do Ventre Livre",
+    "Lei Eusébio de Queirós",
+    "Lei Áurea",
+    "Constituição Federal"
+  ],
+  correta: 2
+},
+
+{
+  pergunta: "Em que ano foi assinada a Lei Áurea no Brasil?",
+  respostas: ["1776", "1888", "1900", "1864"],
+  correta: 1
+},
+
+{
+  pergunta: "O que são os quilombos?",
+  respostas: [
+    "Navios negreiros",
+    "Comunidades de africanos escravizados fugitivos",
+    "Mercados de escravos",
+    "Festas religiosas coloniais"
+  ],
+  correta: 1
+},
+
+{
+  pergunta: "Por que estudar a história afro-brasileira é importante?",
+  respostas: [
+    "Para decorar datas",
+    "Para combater o preconceito",
+    "Apenas para provas",
+    "Apenas para estudar música"
+  ],
+  correta: 1
+},
+
+{
+  pergunta: "Quem assinou a Lei Áurea?",
+  respostas: [
+    "Dom Pedro I",
+    "Tiradentes",
+    "Getúlio Vargas",
+    "Princesa Isabel"
+  ],
+  correta: 3
+},
+
+{
+  pergunta: "A capoeira tem origem em qual contexto histórico?",
+  respostas: [
+    "Festas da corte portuguesa",
+    "Resistência de africanos escravizados",
+    "Jogos indígenas amazônicos",
+    "Esporte criado no século XX"
+  ],
+  correta: 1
+},
+
+{
+  pergunta: "Segundo historiadores, quando o Brasil foi descoberto existiam aqui:",
+  respostas: [
+    "Indigenas do Brasil/originários do Brasil",
+    "Europeus/portugueses que acreditavam ter chegado à índia",
+    "Pelos povos americanos",
+    "Pelos povos da floresta"
+  ],
+  correta: 0
+},
+
+{
+  pergunta: "Qual manifestação cultural mistura luta e dança?",
+  respostas: [
+    "Forró",
+    "Samba",
+    "Frevo",
+    "Capoeira"
+  ],
+  correta: 3
+},
+
+{
+  pergunta: "Qual religião possui origem africana?",
+  respostas: [
+    "Budismo",
+    "Candomblé",
+    "Catolicismo",
+    "Judaísmo"
+  ],
+  correta: 1
+},
+
+{
+  pergunta: "O samba possui forte influência de qual cultura?",
+  respostas: [
+    "Japonesa",
+    "Italiana",
+    "Africana",
+    "Alemã"
+  ],
+  correta: 2
+},
+
+{
+  pergunta: "O Dia da Consciência Negra é comemorado em:",
+  respostas: [
+    "7 de setembro",
+    "20 de novembro",
+    "15 de novembro",
+    "25 de dezembro"
+  ],
+  correta: 1
+},
+
+{
+  pergunta: "O tráfico negreiro trouxe pessoas de qual continente?",
+  respostas: [
+    "Europa",
+    "Ásia",
+    "África",
+    "Oceania"
+  ],
+  correta: 2
+},
+
+{
+  pergunta: "Quem foi Zumbi dos Palmares?",
+  respostas: [
+    "Músico baiano",
+    "Líder do Quilombo dos Palmares",
+    "Navegador português",
+    "Rei africano"
+  ],
+  correta: 1
+},
+
+{
+  pergunta: "Quem foi Dandara dos Palmares?",
+  respostas: [
+    "Uma guerreira quilombola",
+    "Uma princesa portuguesa",
+    "Uma escritora brasileira",
+    "Uma cantora famosa"
+  ],
+  correta: 0
+},
+
+{
+  pergunta: "Qual destes pratos possui influência africana?",
+  respostas: [
+    "Sushi",
+    "Pizza",
+    "Acarajé",
+    "Lasanha"
+  ],
+  correta: 2
+},
+
+{
+  pergunta: "O que significa resistência negra?",
+  respostas: [
+    "Trabalho agrícola",
+    "Comércio marítimo",
+    "Construção de navios",
+    "Luta contra a opressão"
+  ],
+  correta: 3
+},
+
+{
+  pergunta: "Qual foi o maior quilombo do Brasil?",
+  respostas: [
+    "Quilombo Real",
+    "Quilombo dos Palmares",
+    "Quilombo Imperial",
+    "Quilombo Central"
+  ],
+  correta: 1
+},
+
+{
+  pergunta: "Qual escritor afro-brasileiro fundou a Academia Brasileira de Letras?",
+  respostas: [
+    "José de Alencar",
+    "Machado de Assis",
+    "Monteiro Lobato",
+    "Castro Alves"
+  ],
+  correta: 1
+},
+
+{
+  pergunta: "O legado africano influenciou principalmente:",
+  respostas: [
+    "Apenas a culinária",
+    "Apenas a música",
+    "Música, religião, arte e cultura",
+    "Somente a dança"
+  ],
+  correta: 2
+},
+
+{
+  pergunta: "Qual destes ritmos é afro-brasileiro?",
+  respostas: [
+    "Maracatu",
+    "Tango",
+    "Ópera",
+    "Rock"
+  ],
+  correta: 0
+}
+
+];
+
+let perguntaAtual = 0;
+let pontos = 0;
+
+function carregarPergunta() {
+
+  document.getElementById("progresso").innerText =
+    `Pergunta ${perguntaAtual + 1} de ${quiz.length}`;
+
+  const pergunta = quiz[perguntaAtual];
+
+  document.getElementById("pergunta").innerText =
+    pergunta.pergunta;
+
+  const respostasDiv =
+    document.getElementById("respostas");
+
+  respostasDiv.innerHTML = "";
+
+  pergunta.respostas.forEach((resposta, index) => {
+
+    const botao =
+      document.createElement("button");
+
+    botao.innerText = resposta;
+
+    botao.onclick = () =>
+      verificarResposta(index);
+
+    respostasDiv.appendChild(botao);
+
+  });
+
+}
+
+function verificarResposta(indice) {
+
+  if (indice === quiz[perguntaAtual].correta) {
+    pontos++;
+  }
+
+  perguntaAtual++;
+
+  if (perguntaAtual < quiz.length) {
+
+    carregarPergunta();
+
+  } else {
+
+    mostrarResultado();
+
+  }
+
+}
+
+function mostrarResultado() {
+
+  let mensagem = "";
+  let imagem = "";
+
+  if (pontos >= 20) {
+
+    mensagem = "conhecimento insano!💀🔥";
+
+  }
+  else if (pontos >= 11) {
+
+    mensagem = "Supimpa!👍";
+
+  }
+  else {
+
+    mensagem = "Continue estudando👍";
+
+    imagem = `
+      <img
+        src="matheusscare.jpeg"
+        class="imagem-resultado"
+      >
+    `;
+  }
+
+  document.querySelector(".quiz-box").innerHTML = `
+    <h1>Fim do Quiz</h1>
+
+    <div id="resultado">
+
+      <p>Você acertou ${pontos} de ${quiz.length}</p>
+
+      <h2>${mensagem}</h2>
+
+      ${imagem}
+
+      <button onclick="location.reload()">
+        Jogar Novamente
+      </button>
+
+      <button onclick="Menu()">
+        Não tô afim
+      </button>
+
+    </div>
+  `;
+}
+
+carregarPergunta();
+
+    function Menu() {
+      window.location.href = "Menu.html";
+    }
+
+</script>
+
+</body>
+</html>

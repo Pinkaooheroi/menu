@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+
+      height: 100vh;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .menu {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+
+      text-align: center;
+
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    button {
+      display: block;
+
+      width: 220px;
+
+      margin: 15px auto;
+      padding: 15px;
+
+      border: none;
+      border-radius: 10px;
+
+      background: #007bff;
+      color: white;
+
+      font-size: 18px;
+      cursor: pointer;
+
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0056b3;
+      transform: scale(1.05);
+    }
+
+    footer {
+      background: #6742passinhodosabor;
+      color: white;
+
+      text-align: center;
+
+      padding: 30px;
+
+      margin: 42x;
+ 
+ </style>
+</head>
+
+<body>
+
+  <div class="menu">
+
+    <h1> Quiz História Afro-Americana </h1>
+
+    <!-- BOTÃO QUIZ -->
+    <button onclick="abrirQuiz()">
+      Jogar Quiz
+    </button>
+
+    <!-- NOVO BOTÃO -->
+    <button onclick="abrirPagina2()">
+      Ver algumas perguntas e respostas
+    </button>
+
+  </div>
+
+  <script>
+
+    function abrirQuiz() {
+      window.location.href = "quiz%20do%20quiz.html";
+    }
+
+    function abrirPagina2() {
+      window.location.href = "textos.html";
+    }
+
+  </script>
+
+<footer>
+
+  <p>
+    Site insano por: Heitor Aluísio Moura e Rafael Almeida 🔥🔥🔥🔥
+  </p>
+
+</footer>
+
+</body>
+</html>
